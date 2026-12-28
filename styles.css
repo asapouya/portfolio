@@ -1,7 +1,7 @@
 /* ==========================================================================
    POUYA FEIZOLLAHI — Software Engineer Portfolio
    Inspired by daddyyankee.com:
-   - Full-viewport scroll-snap chapters (each scroll = 1 project)
+   - Full-viewport chapters in one normal page scroll (gentle snap on desktop only)
    - Monumental ultra-condensed poster typography + italic serif metadata
    - Framed editorial centerpiece + vertical hairline timeline dividers
    - Minimal fixed top chrome adapting to each project's native palette
@@ -40,12 +40,27 @@ html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
-  overflow: hidden;
   background: var(--dy-blue);
   color: var(--dy-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep the page still behind the open menu */
+html.is-menu-open {
+  overflow: hidden;
+}
+
+body {
+  overflow-x: clip;
 }
 
 html[lang="fa"] body {
@@ -81,7 +96,17 @@ img {
   padding: 1.25rem clamp(1.25rem, 3.2vw, 2.75rem);
   color: var(--bone-ink);
   pointer-events: none;
-  transition: color 0.35s var(--ease-lux);
+  transition: color 0.15s ease;
+}
+
+/* Fades slide content out as it passes under the header.
+   --chrome-bg is set in app.js to the color of the slide behind it. */
+.dy-chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -0.75rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--chrome-bg, var(--dy-blue)) 72%, transparent);
 }
 
 .dy-chrome[data-theme="dark"] {
@@ -98,6 +123,10 @@ img {
 
 .dy-chrome.is-menu-open {
   color: var(--dy-cream);
+}
+
+.dy-chrome.is-menu-open::before {
+  background: linear-gradient(to bottom, var(--dy-blue) 72%, transparent);
 }
 
 .dy-chrome-left,
@@ -182,6 +211,7 @@ html[lang="fa"] .dy-lang-btn {
   color: var(--dy-cream);
   display: flex;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 5rem 2rem 1.5rem;
   opacity: 0;
   pointer-events: none;
@@ -344,26 +374,23 @@ html[lang="fa"] .dy-rail-dot span {
 }
 
 /* ==========================================================================
-   Full-Viewport Vertical Scroll-Snap Container (Each Scroll = 1 Project)
+   Slides: at least one viewport tall, in the page's own scroll
    ========================================================================== */
-.dy-scroller {
-  height: 100svh;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
+/* Mouse and trackpad only: settle on a slide when the scroll ends close to one.
+   Touch screens get plain momentum scrolling. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  html {
+    scroll-snap-type: y proximity;
+  }
 
-.dy-scroller::-webkit-scrollbar {
-  display: none;
+  .dy-slide {
+    scroll-snap-align: start;
+  }
 }
 
 .dy-slide {
   position: relative;
-  height: 100svh;
-  min-height: 640px;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  min-height: max(100svh, 640px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1175,18 +1202,20 @@ html[lang="fa"] .dy-project-fa-name {
   color: var(--slide-muted);
 }
 
-/* Entrance Motion on Active Slide */
-.dy-slide .dy-project-left,
-.dy-slide .dy-project-right {
-  opacity: 0.35;
-  transform: translateY(18px);
-  transition: opacity 0.65s var(--ease-lux), transform 0.65s var(--ease-lux);
-}
+/* Entrance motion: plays once per slide, desktop only */
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .dy-slide .dy-project-left,
+  .dy-slide .dy-project-right {
+    opacity: 0.35;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
 
-.dy-slide.is-visible .dy-project-left,
-.dy-slide.is-visible .dy-project-right {
-  opacity: 1;
-  transform: translateY(0);
+  .dy-slide.is-revealed .dy-project-left,
+  .dy-slide.is-revealed .dy-project-right {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-height: 820px) {
@@ -1223,7 +1252,6 @@ html[lang="fa"] .dy-project-fa-name {
 @media (max-width: 960px), (max-height: 820px) {
   .dy-project-slide {
     align-items: flex-start;
-    overflow-y: auto;
     padding-top: 5.1rem;
     padding-bottom: 1.5rem;
   }

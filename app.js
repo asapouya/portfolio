@@ -216,7 +216,6 @@ function refreshSlideCounter() {
 }
 
 function setupScrollObserver() {
-  const scroller = document.getElementById("dyScroller");
   const chrome = document.getElementById("dyChrome");
   const rail = document.getElementById("dyRail");
   const slides = [...document.querySelectorAll(".dy-slide")];
@@ -229,33 +228,45 @@ function setupScrollObserver() {
     const activeSlide = slides[idx];
     if (!activeSlide) return;
 
-    const theme = activeSlide.dataset.chromeTheme || "light";
-    if (chrome) chrome.dataset.theme = theme;
-    if (rail) rail.dataset.theme = theme;
+    if (rail) rail.dataset.theme = activeSlide.dataset.chromeTheme || "light";
 
-    slides.forEach((s, i) => s.classList.toggle("is-visible", i === idx));
     dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
     refreshSlideCounter();
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-          const idx = Number(entry.target.dataset.slideIndex);
-          applyActive(idx);
-        }
-      });
-    },
-    { root: scroller, threshold: [0.55, 0.75] }
-  );
+  // The header takes its colors from the slide directly behind it.
+  function applyChrome(slide) {
+    if (!chrome) return;
+    chrome.dataset.theme = slide.dataset.chromeTheme || "light";
+    chrome.style.setProperty("--chrome-bg", getComputedStyle(slide).backgroundColor);
+  }
 
-  slides.forEach((s) => observer.observe(s));
+  function watchSlides(rootMargin, onEnter) {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && onEnter(entry.target)),
+      { root: document, rootMargin }
+    );
+    slides.forEach((s) => observer.observe(s));
+  }
+
+  // Lines across the viewport, so slides of any height work.
+  watchSlides("-50% 0px -50% 0px", (s) => applyActive(Number(s.dataset.slideIndex)));
+  watchSlides("-5% 0px -95% 0px", applyChrome);
+  watchSlides("0px 0px -15% 0px", (s) => s.classList.add("is-revealed"));
   applyActive(0);
+  applyChrome(slides[0]);
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function goToSlide(idx) {
     const clamped = Math.max(0, Math.min(slides.length - 1, idx));
-    slides[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
+    slides[clamped].scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+  }
+
+  // On short screens a slide can be taller than the viewport: let the keys scroll through it first.
+  function hasMoreToShow(direction) {
+    const rect = slides[activeIndex].getBoundingClientRect();
+    return direction > 0 ? rect.bottom > window.innerHeight + 8 && rect.top <= 8 : rect.top < -8;
   }
 
   document.addEventListener("click", (e) => {
@@ -275,9 +286,11 @@ function setupScrollObserver() {
     }
     if (menuOpen) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") {
+      if (hasMoreToShow(1)) return;
       e.preventDefault();
       goToSlide(activeIndex + 1);
     } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      if (hasMoreToShow(-1)) return;
       e.preventDefault();
       goToSlide(activeIndex - 1);
     }
@@ -299,6 +312,7 @@ function closeMenu() {
   btn.setAttribute("aria-expanded", "false");
   btn.textContent = menuLabel(false);
   document.getElementById("dyChrome")?.classList.remove("is-menu-open");
+  document.documentElement.classList.remove("is-menu-open");
 }
 
 function setupMenu() {
@@ -313,6 +327,7 @@ function setupMenu() {
     btn.setAttribute("aria-expanded", String(open));
     btn.textContent = menuLabel(open);
     document.getElementById("dyChrome")?.classList.toggle("is-menu-open", open);
+    document.documentElement.classList.toggle("is-menu-open", open);
   });
 }
 
