@@ -181,9 +181,8 @@ html[lang="fa"] .dy-lang-btn {
   background: var(--dy-blue);
   color: var(--dy-cream);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+  overflow-y: auto;
+  padding: 5rem 2rem 1.5rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ease-lux);
@@ -197,6 +196,11 @@ html[lang="fa"] .dy-lang-btn {
 .dy-menu-inner {
   width: 100%;
   max-width: 820px;
+  margin: auto;
+}
+
+.dy-menu-inner .dy-telegram-btn {
+  margin-top: 1.25rem;
 }
 
 .dy-menu-kicker {
@@ -216,7 +220,7 @@ html[lang="fa"] .dy-lang-btn {
   grid-template-columns: 64px 1fr auto;
   align-items: baseline;
   gap: 1.25rem;
-  padding: 1.35rem 0;
+  padding: clamp(0.5rem, 1.6vh, 1.35rem) 0;
   border-top: 1px solid rgba(236, 232, 220, 0.28);
   transition: padding-inline-start 0.25s var(--ease-lux), color 0.25s ease;
 }
@@ -741,6 +745,132 @@ html[lang="fa"] .dy-scroll-cue {
   border-radius: 8px;
 }
 
+/* ==========================================================================
+   Telegram call to action: button (intro + menu) and the closing slide
+   ========================================================================== */
+.dy-telegram-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: var(--dy-yellow);
+  color: var(--dy-blue-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform 0.25s var(--ease-lux), background-color 0.25s ease;
+}
+
+.dy-telegram-btn:hover {
+  transform: translateY(-2px);
+  background: var(--dy-cream);
+}
+
+.dy-telegram-btn:focus-visible {
+  outline: 3px solid var(--dy-cream);
+  outline-offset: 3px;
+}
+
+.dy-telegram-btn svg {
+  flex: none;
+}
+
+.dy-telegram-handle {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.dy-slide-contact {
+  background: var(--dy-yellow);
+  color: var(--dy-blue-dark);
+}
+
+.dy-contact-stage {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.7rem, 2vh, 1.25rem);
+  text-align: center;
+}
+
+.dy-contact-kicker {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dy-contact-number {
+  color: var(--dy-red);
+  font-family: var(--font-display);
+  font-size: clamp(6rem, min(20vw, 26vh), 13rem);
+  font-weight: 900;
+  line-height: 0.85;
+  user-select: none;
+}
+
+.dy-contact-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.dy-contact-body {
+  max-width: 540px;
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.dy-telegram-btn-lg {
+  padding: 1rem 2rem;
+  background: var(--dy-blue-dark);
+  color: var(--dy-yellow);
+  font-size: 1.05rem;
+}
+
+.dy-telegram-btn-lg:hover {
+  background: var(--dy-blue-mid);
+}
+
+.dy-telegram-btn-lg:focus-visible {
+  outline-color: var(--dy-blue-dark);
+}
+
+.dy-contact-handle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  user-select: all;
+}
+
+html[lang="fa"] .dy-contact-kicker,
+html[lang="fa"] .dy-contact-number,
+html[lang="fa"] .dy-contact-title {
+  font-family: var(--font-fa);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .dy-contact-number,
+html[lang="fa"] .dy-contact-title {
+  font-weight: 800;
+}
+
+html[lang="fa"] .dy-contact-title {
+  font-size: clamp(2.5rem, 7.5vw, 4.8rem);
+  line-height: 1.25;
+}
+
 /* Split Editorial Layout (Daddy Yankee 1992-style giant number + vertical divider column) */
 .dy-project-grid {
   width: 100%;
@@ -1060,6 +1190,14 @@ html[lang="fa"] .dy-project-fa-name {
 }
 
 @media (max-height: 820px) {
+  .dy-menu-kicker {
+    margin-bottom: 1rem;
+  }
+
+  .dy-menu-item {
+    padding-block: 0.5rem;
+  }
+
   .dy-slide-intro {
     padding-top: 4.6rem;
     padding-bottom: 1.2rem;
@@ -1155,12 +1293,27 @@ html[lang="fa"] .dy-project-fa-name {
 }
 
 @media (max-width: 600px) {
-  .dy-chrome-link:first-child {
+  .dy-chrome-link:first-child,
+  .dy-chrome-contact {
     display: none;
   }
 
   .dy-chrome-right {
     gap: 0.85rem;
+  }
+
+  .dy-telegram-btn {
+    white-space: nowrap;
+  }
+
+  .dy-telegram-btn:not(.dy-telegram-btn-lg) {
+    gap: 0.45rem;
+    padding-inline: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .dy-menu-inner .dy-telegram-handle {
+    display: none;
   }
 
   .dy-index-meta {

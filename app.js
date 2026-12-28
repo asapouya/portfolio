@@ -4,7 +4,9 @@
    Each project automatically gets:
    1. A row in the Slide 00 stacked project list
    2. Its own dedicated full-viewport scroll slide (in its native app theme)
-   3. A dot in the right progress rail + keyboard/click scroll navigation
+   3. Keyboard/click scroll navigation
+   The rail dots and menu items are written by hand in index.html.
+   The last slide is always the Telegram call to action, numbered after the last project.
    ========================================================================== */
 
 const PROJECTS = [
@@ -169,7 +171,30 @@ function renderIndexAndSlides() {
     `
   ).join("");
 
-  scroller.insertAdjacentHTML("beforeend", slidesHtml);
+  const contactIndex = PROJECTS.length + 1;
+  const contactHtml = `
+    <section
+      class="dy-slide dy-slide-contact"
+      id="slide-contact"
+      data-slide-index="${contactIndex}"
+      data-chrome-theme="cream"
+      data-i18n-attr="aria-label:contact.slideTitle"
+    >
+      <div class="dy-contact-stage">
+        <p class="dy-contact-kicker" data-i18n="contact.kicker"></p>
+        <div class="dy-contact-number" aria-hidden="true" data-digits>${String(contactIndex).padStart(2, "0")}</div>
+        <h2 class="dy-contact-title" data-i18n="contact.slideTitle"></h2>
+        <p class="dy-contact-body" data-i18n="contact.body"></p>
+        <a class="dy-telegram-btn dy-telegram-btn-lg" href="https://t.me/asapouya" data-i18n-attr="href:contact.href" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.500V20l3.500-4"/></svg>
+          <span data-i18n="contact.button"></span>
+        </a>
+        <span class="dy-contact-handle" dir="ltr">@asapouya</span>
+      </div>
+    </section>
+  `;
+
+  scroller.insertAdjacentHTML("beforeend", slidesHtml + contactHtml);
 }
 
 function refreshOpenArrows() {
@@ -184,7 +209,7 @@ function refreshSlideCounter() {
   if (!counter) return;
   const active = document.querySelector(".dy-rail-dot.is-active");
   const idx = active ? [...document.querySelectorAll(".dy-rail-dot")].indexOf(active) : 0;
-  const total = String(PROJECTS.length).padStart(2, "0");
+  const total = String(PROJECTS.length + 1).padStart(2, "0");
   const value = `${String(Math.max(idx, 0)).padStart(2, "0")} / ${total}`;
   counter.dataset.digitsValue = value;
   counter.textContent = formatDigits(value);
@@ -238,7 +263,8 @@ function setupScrollObserver() {
     if (!trigger) return;
     e.preventDefault();
     closeMenu();
-    goToSlide(Number(trigger.dataset.goto));
+    const target = trigger.dataset.goto;
+    goToSlide(target === "contact" ? slides.length - 1 : Number(target));
   });
 
   document.addEventListener("keydown", (e) => {

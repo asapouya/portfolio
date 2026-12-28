@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Telegram call to action, shared by every project page.
+   Each page sets a ct-<project> class so the band uses that product's colors.
+   ========================================================================== */
+
+.ct-band {
+  --ct-bg: #f7f7f7;
+  --ct-line: #e0e0e2;
+  --ct-ink: #0c0c0c;
+  --ct-muted: #62666d;
+  --ct-btn-bg: #000000;
+  --ct-btn-ink: #ffffff;
+  --ct-radius: 18px;
+  --ct-btn-radius: 12px;
+
+  padding: 0 1.25rem 3.5rem;
+}
+
+.ct-talashim {
+  --ct-bg: var(--ts-card-grad);
+  --ct-line: var(--ts-border-strong);
+  --ct-ink: var(--ts-ink);
+  --ct-muted: var(--ts-muted);
+  --ct-btn-bg: var(--ts-pill-grad);
+  --ct-btn-ink: var(--ts-pill-ink);
+  --ct-radius: 24px;
+  --ct-btn-radius: 999px;
+}
+
+.ct-bapet {
+  --ct-bg: var(--bp-mint-light);
+  --ct-line: var(--bp-mint-main);
+  --ct-ink: var(--bp-ink);
+  --ct-muted: var(--bp-mint-dark);
+  --ct-btn-bg: var(--bp-black);
+  --ct-radius: 24px;
+  --ct-btn-radius: 14px;
+}
+
+.ct-didnegar {
+  --ct-bg: var(--dn-orange-soft);
+  --ct-line: #f6c7b0;
+  --ct-ink: var(--dn-ink);
+  --ct-muted: var(--dn-muted);
+  --ct-btn-bg: var(--dn-navy);
+  --ct-btn-radius: 8px;
+}
+
+.ct-hanooz {
+  --ct-bg: var(--hk-teal-soft);
+  --ct-line: var(--hk-line);
+  --ct-ink: var(--hk-ink);
+  --ct-muted: var(--hk-muted);
+  --ct-btn-bg: var(--hk-teal);
+  --ct-radius: 22px;
+  --ct-btn-radius: 999px;
+}
+
+.ct-majara {
+  --ct-bg: var(--mj-rust-soft);
+  --ct-line: var(--mj-line);
+  --ct-ink: var(--mj-ink);
+  --ct-muted: var(--mj-muted);
+  --ct-btn-bg: var(--mj-rust);
+  --ct-btn-radius: 8px;
+}
+
+.ct-tlearning {
+  --ct-bg: var(--tl-teal-soft);
+  --ct-line: #b5e2e2;
+  --ct-ink: var(--tl-ink);
+  --ct-muted: var(--tl-muted);
+  --ct-btn-bg: var(--tl-coral);
+  --ct-btn-radius: 8px;
+}
+
+.ct-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--ct-line);
+  border-radius: var(--ct-radius);
+  background: var(--ct-bg);
+}
+
+.ct-text {
+  flex: 1 1 320px;
+}
+
+.ct-title {
+  margin: 0;
+  color: var(--ct-ink);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ct-body {
+  max-width: 560px;
+  margin: 0.5rem 0 0;
+  color: var(--ct-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.ct-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: var(--ct-btn-radius);
+  background: var(--ct-btn-bg);
+  color: var(--ct-btn-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ct-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.ct-btn:focus-visible {
+  outline: 3px solid var(--ct-ink);
+  outline-offset: 3px;
+}
+
+.ct-btn svg {
+  flex: none;
+}
+
+.ct-handle {
+  color: var(--ct-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  user-select: all;
+}
+
+@media (max-width: 600px) {
+  .ct-action,
+  .ct-btn {
+    width: 100%;
+  }
+}

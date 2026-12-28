@@ -41,8 +41,30 @@ function formatDigits(value, lang = getPortfolioLang()) {
   return lang === "fa" ? toFaDigits(value) : String(value);
 }
 
+/* Telegram call to action, shared by the homepage and every project page */
+const CONTACT_I18N = {
+  fa: {
+    "contact.href": "https://t.me/asapouya?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%BE%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%DB%8C%D9%88%DB%8C%20%D8%B4%D9%85%D8%A7%20%D8%B1%D8%A7%20%D8%AF%DB%8C%D8%AF%D9%85%20%D9%88%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%E2%80%8C%DB%8C%20%DB%8C%DA%A9%20%D9%BE%D8%B1%D9%88%DA%98%D9%87%20%D8%B5%D8%AD%D8%A8%D8%AA%20%DA%A9%D9%86%D9%85.",
+    "contact.nav": "تماس",
+    "contact.kicker": "پروژه‌ی بعدی",
+    "contact.slideTitle": "پروژه‌ی شما",
+    "contact.title": "شما هم پروژه‌ای دارید؟",
+    "contact.body": "سایت، فروشگاه آنلاین یا وب‌اپلیکیشن لازم دارید؟ در تلگرام بنویسید چه می‌خواهید بسازید. یک توضیح کوتاه برای شروع کافی است.",
+    "contact.button": "پیام در تلگرام"
+  },
+  en: {
+    "contact.href": "https://t.me/asapouya?text=Hi%20Pouya%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project.",
+    "contact.nav": "Contact",
+    "contact.kicker": "Next project",
+    "contact.slideTitle": "Your project",
+    "contact.title": "Have a project of your own?",
+    "contact.body": "Need a website, an online store, or a web app? Tell me on Telegram what you want to build. A short description is enough to start.",
+    "contact.button": "Message me on Telegram"
+  }
+};
+
 function lookup(dict, lang, key) {
-  return dict?.[lang]?.[key] ?? dict?.fa?.[key];
+  return dict?.[lang]?.[key] ?? CONTACT_I18N[lang]?.[key] ?? dict?.fa?.[key];
 }
 
 function applyI18n(dict, lang = getPortfolioLang()) {
