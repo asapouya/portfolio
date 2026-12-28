@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دیدنگار | فروشگاه لوازم عکاسی — پویا فیض‌اللهی</title>
+  <meta name="description" content="در دیدنگار جست‌وجوی کالا، سبد خرید، پرداخت بانکی، خرید اقساطی و پیگیری سفارش را ساختم." />
+  <script>
+    (function () {
+      var lang = "fa";
+      try { if (localStorage.getItem("portfolio-lang") === "en") lang = "en"; } catch (e) {}
+      var html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === "en" ? "ltr" : "rtl";
+      html.dataset.lang = lang;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="didnegar.css" />
+</head>
+<body>
+  <div class="dn-topbar" aria-hidden="true"></div>
+  <header class="dn-header">
+    <div class="dn-container dn-header-inner">
+      <div class="dn-header-start">
+        <a href="../index.html#slide-didnegar" class="dn-back-btn">
+          <span aria-hidden="true" data-i18n="back.arrow">→</span>
+          <span data-i18n="back.label">بازگشت به پورتفولیو</span>
+        </a>
+        <img src="../assets/didnegar/logo.svg" alt="لوگوی دیدنگار" class="dn-logo" data-i18n-attr="alt:logo.alt" />
+      </div>
+
+      <nav class="dn-nav" data-i18n-attr="aria-label:nav.aria" aria-label="امکانات فروشگاه دیدنگار">
+        <a href="#features" data-i18n="nav.features">امکانات</a>
+      </nav>
+
+      <div class="dn-header-end">
+        <button type="button" class="dn-lang-btn" data-lang-toggle aria-label="Switch language to English">EN</button>
+        <a href="https://www.didnegar.com" target="_blank" rel="noopener noreferrer" class="dn-btn dn-btn-sm">
+          <span data-i18n="open.site">مشاهده محصول</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="dn-hero">
+      <div class="dn-container">
+        <div class="dn-hero-card">
+          <div class="dn-hero-copy">
+            <span class="dn-eyebrow" data-i18n="hero.eyebrow">پروژه‌ی ۰۳ · فروشگاه لوازم عکاسی</span>
+            <p class="dn-subtitle" data-i18n="hero.subtitle">دوربین، لنز و تجهیزات فیلم‌برداری</p>
+            <h1 class="dn-hero-title" data-i18n="hero.title">فروشگاه دیدنگار را برای خرید کالا، پرداخت و پیگیری سفارش ساختم</h1>
+            <p class="dn-hero-desc" data-i18n="hero.desc">
+              مشتری کالا را پیدا می‌کند، به سبد می‌گذارد، آدرس و ارسال را انتخاب می‌کند و با درگاه بانکی یا خرید اقساطی پرداخت می‌کند. سفارش و کد رهگیری در حساب می‌ماند.
+            </p>
+            <div class="dn-hero-actions">
+              <a href="#features" class="dn-btn">
+                <span data-i18n="hero.ctaFeatures">دیدن امکانات</span>
+              </a>
+              <a href="https://www.didnegar.com" target="_blank" rel="noopener noreferrer" class="dn-btn dn-btn-ghost">
+                <span data-i18n="hero.ctaSite">محصول زنده</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="dn-hero-visual">
+            <img src="../assets/didnegar/hero.webp" alt="بنر فروشگاه دیدنگار با دوربین اینستا۳۶۰" data-i18n-attr="alt:hero.alt" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dn-section" id="features">
+      <div class="dn-container">
+        <div class="dn-section-head">
+          <h2 data-i18n="features.title">امکانات فروشگاه</h2>
+          <p data-i18n="features.sub">مشتری با همین امکانات کالا را انتخاب می‌کند، می‌خرد و سفارشش را دنبال می‌کند.</p>
+        </div>
+
+        <ul class="dn-feature-list">
+          <li>
+            <strong data-i18n="search.title">جست‌وجو و دسته‌بندی</strong>
+            <span data-i18n="search.body">کالا با نام یا کد پیدا می‌شود و از دسته‌ها و برندها هم می‌توان انتخاب کرد.</span>
+          </li>
+          <li>
+            <strong data-i18n="guides.title">راهنمای خرید</strong>
+            <span data-i18n="guides.body">برای انتخاب بهتر، راهنماهای خرید و کیت‌های آماده در فروشگاه هست.</span>
+          </li>
+          <li>
+            <strong data-i18n="discount.title">تخفیف و کد تخفیف</strong>
+            <span data-i18n="discount.body">کالاهای تخفیف‌دار جدا دیده می‌شوند و کد تخفیف روی سفارش اعمال می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="cart.title">سبد خرید</strong>
+            <span data-i18n="cart.body">کالا به سبد اضافه می‌شود و تعدادش عوض یا از سبد حذف می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="ship.title">آدرس و ارسال</strong>
+            <span data-i18n="ship.body">آدرس ثبت می‌شود و هزینه‌ی ارسال قبل از پرداخت معلوم است.</span>
+          </li>
+          <li>
+            <strong data-i18n="bank.title">پرداخت بانکی</strong>
+            <span data-i18n="bank.body">مبلغ سفارش از درگاه بانکی پرداخت می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="loan.title">خرید اقساطی</strong>
+            <span data-i18n="loan.body">مشتری می‌تواند سفارش را به‌صورت اقساطی پرداخت کند.</span>
+          </li>
+          <li>
+            <strong data-i18n="credit.title">اعتبار حساب</strong>
+            <span data-i18n="credit.body">موجودی اعتبار حساب برای پرداخت سفارش استفاده می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="otp.title">ورود با کد یکبارمصرف</strong>
+            <span data-i18n="otp.body">ورود یا ساخت حساب با شماره موبایل و کد یکبارمصرف انجام می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="wish.title">علاقه‌مندی‌ها</strong>
+            <span data-i18n="wish.body">کالای مورد علاقه ذخیره می‌شود تا بعداً دوباره پیدا شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="review.title">نظر خریداران</strong>
+            <span data-i18n="review.body">خریدار روی کالا نظر می‌گذارد و نظرهای تأییدشده را می‌بیند.</span>
+          </li>
+          <li>
+            <strong data-i18n="track.title">پیگیری سفارش</strong>
+            <span data-i18n="track.body">سفارش‌ها در حساب می‌مانند و بعد از ارسال، کد رهگیری پیامک می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="refund.title">درخواست مرجوعی</strong>
+            <span data-i18n="refund.body">برای سفارش پرداخت‌شده می‌توان درخواست مرجوعی ثبت کرد.</span>
+          </li>
+          <li>
+            <strong data-i18n="used.title">فروش کالای دست‌دوم</strong>
+            <span data-i18n="used.body">مشتری می‌تواند درخواست فروش کالای دست‌دوم خودش را بفرستد.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dn-footer">
+    <div class="dn-container dn-footer-inner">
+      <a href="../index.html" class="dn-footer-card">
+        <span data-i18n="footer.backKicker">→ بازگشت به فهرست پروژه‌ها</span>
+        <strong data-i18n="footer.backTitle">پورتفولیوی پویا فیض‌اللهی</strong>
+      </a>
+      <a href="bapet.html" class="dn-footer-card dn-footer-prev">
+        <span data-i18n="footer.prevKicker">پروژه‌ی قبلی ←</span>
+        <strong data-i18n="footer.prevTitle">باپت — چت، ویدیو و تماس تلفنی</strong>
+      </a>
+      <a href="hanooz.html" class="dn-footer-card dn-footer-next">
+        <span data-i18n="footer.nextKicker">پروژه‌ی بعدی ←</span>
+        <strong data-i18n="footer.nextTitle">هنوز خوبه — رزرو سورپرایز بگ</strong>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script>
+    startI18n(DIDNEGAR_I18N);
+  </script>
+</body>
+</html>

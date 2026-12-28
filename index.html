@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پویا فیض‌اللهی | مهندس نرم‌افزار</title>
+  <meta name="description" content="من پویا فیض‌اللهی هستم، مهندس نرم‌افزار — و این‌ها پروژه‌هایی است که روی آن‌ها کار کرده‌ام." />
+  <script>
+    (function () {
+      var lang = "fa";
+      try { if (localStorage.getItem("portfolio-lang") === "en") lang = "en"; } catch (e) {}
+      var html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === "en" ? "ltr" : "rtl";
+      html.dataset.lang = lang;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter+Tight:wght@400;500;600&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Minimal Top Chrome (adapts per slide theme) -->
+  <header class="dy-chrome" id="dyChrome" data-theme="blue">
+    <div class="dy-chrome-left">
+      <a href="#slide-intro" class="dy-chrome-link" data-goto="0" data-i18n="chrome.about">درباره</a>
+      <a href="#slide-talashim" class="dy-chrome-link" data-goto="1" data-i18n="chrome.projects">پروژه‌ها</a>
+    </div>
+
+    <a href="#slide-intro" class="dy-monogram" data-goto="0" data-i18n-attr="aria-label:monogram.aria" aria-label="پویا فیض‌اللهی، بازگشت به ابتدا">
+      <svg viewBox="0 0 44 40" width="34" height="31" fill="none" aria-hidden="true">
+        <path d="M5 34L14 6H29L25 18H16M19 34L28 6H39L36 15H29M25 22H34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+    </a>
+
+    <div class="dy-chrome-right">
+      <span class="dy-chrome-counter" id="slideCounter" data-digits>00 / 05</span>
+      <button type="button" class="dy-chrome-btn dy-lang-btn" data-lang-toggle aria-label="Switch language to English">EN</button>
+      <button type="button" class="dy-chrome-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="dyMenuOverlay" data-i18n="chrome.menu">
+        منو
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Poster Index Overlay Menu -->
+  <div class="dy-menu-overlay" id="dyMenuOverlay" aria-hidden="true">
+    <div class="dy-menu-inner">
+      <p class="dy-menu-kicker" data-i18n="menu.kicker">فهرست — پویا فیض‌اللهی</p>
+      <nav class="dy-menu-nav" aria-label="Project Index">
+        <a href="#slide-intro" class="dy-menu-item" data-goto="0">
+          <span class="dy-menu-num" data-digits>00</span>
+          <span class="dy-menu-title" data-i18n="menu.introTitle">معرفی و درباره</span>
+          <span class="dy-menu-meta" data-i18n="menu.introMeta">مهندس نرم‌افزار</span>
+        </a>
+        <a href="projects/talashim.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>01</span>
+          <span class="dy-menu-title" data-i18n="menu.talashimTitle">طلاشیم</span>
+          <span class="dy-menu-meta" data-i18n="menu.talashimMeta">talashim.gold · برای ماموت خودرو ↗</span>
+        </a>
+        <a href="projects/bapet.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>02</span>
+          <span class="dy-menu-title" data-i18n="menu.bapetTitle">باپت</span>
+          <span class="dy-menu-meta" data-i18n="menu.bapetMeta">bapet.co · اکوسیستم حیوانات خانگی ↗</span>
+        </a>
+        <a href="projects/didnegar.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>03</span>
+          <span class="dy-menu-title" data-i18n="menu.didnegarTitle">دیدنگار</span>
+          <span class="dy-menu-meta" data-i18n="menu.didnegarMeta">didnegar.com · فروشگاه لوازم عکاسی ↗</span>
+        </a>
+        <a href="projects/hanooz.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>04</span>
+          <span class="dy-menu-title" data-i18n="menu.hanoozTitle">هنوز خوبه</span>
+          <span class="dy-menu-meta" data-i18n="menu.hanoozMeta">hanoozkhoobe.ir · رزرو سورپرایز بگ ↗</span>
+        </a>
+        <a href="projects/majara.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>05</span>
+          <span class="dy-menu-title" data-i18n="menu.majaraTitle">ماجرا</span>
+          <span class="dy-menu-meta" data-i18n="menu.majaraMeta">majara.io · کافه و کلاب ↗</span>
+        </a>
+        <a href="projects/tlearning.html" class="dy-menu-item">
+          <span class="dy-menu-num" data-digits>06</span>
+          <span class="dy-menu-title" data-i18n="menu.tlearningTitle">تی‌لرنینگ</span>
+          <span class="dy-menu-meta" data-i18n="menu.tlearningMeta">learning.tritapp.net · دوره و رویداد آنلاین ↗</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Fixed Side Scroll Progress Rail -->
+  <aside class="dy-rail" id="dyRail" data-theme="blue" aria-label="Slide navigation">
+    <button type="button" class="dy-rail-dot is-active" data-goto="0" data-i18n-attr="aria-label:rail.intro" aria-label="معرفی">
+      <span data-digits>00</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="1" data-i18n-attr="aria-label:rail.talashim" aria-label="پروژه ۰۱: طلاشیم">
+      <span data-digits>01</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="2" data-i18n-attr="aria-label:rail.bapet" aria-label="پروژه ۰۲: باپت">
+      <span data-digits>02</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="3" data-i18n-attr="aria-label:rail.didnegar" aria-label="پروژه ۰۳: دیدنگار">
+      <span data-digits>03</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="4" data-i18n-attr="aria-label:rail.hanooz" aria-label="پروژه ۰۴: هنوز خوبه">
+      <span data-digits>04</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="5" data-i18n-attr="aria-label:rail.majara" aria-label="پروژه ۰۵: ماجرا">
+      <span data-digits>05</span>
+    </button>
+    <button type="button" class="dy-rail-dot" data-goto="6" data-i18n-attr="aria-label:rail.tlearning" aria-label="پروژه ۰۶: تی‌لرنینگ">
+      <span data-digits>06</span>
+    </button>
+  </aside>
+
+  <!-- Scroll-Snap Full-Viewport Container: Each Scroll = One Full-Screen Scene / Project -->
+  <main class="dy-scroller" id="dyScroller">
+    <!-- SLIDE 00: ABOUT ME + LIST OF PROJECTS -->
+    <section class="dy-slide dy-slide-intro" id="slide-intro" data-slide-index="0" data-chrome-theme="blue">
+      <div class="dy-intro-stage">
+        <div class="dy-hero-title">
+          <span class="dy-hero-date" data-i18n="intro.year">پورتفولیو · ۱۴۰۵</span>
+          <h1 class="dy-hero-name">
+            <span data-i18n="intro.firstName">پویا</span>
+            <span data-i18n="intro.lastName">فیض‌اللهی</span>
+          </h1>
+        </div>
+
+        <p class="dy-hero-kicker" data-i18n="intro.kicker">مهندس نرم‌افزار</p>
+
+        <button type="button" class="dy-scroll-cue" data-goto="1">
+          <span class="dy-cue-line" aria-hidden="true"></span>
+          <span data-i18n="intro.scroll">پیمایش · هر پروژه</span>
+          <span class="dy-cue-line" aria-hidden="true"></span>
+        </button>
+
+        <p class="dy-intro-statement" data-i18n="intro.statement">
+          من پویا فیض‌اللهی هستم، مهندس نرم‌افزار — و این‌ها پروژه‌هایی است که روی آن‌ها کار کرده‌ام.
+        </p>
+
+        <ul class="dy-project-index" id="projectIndexList">
+          <!-- Populated from PROJECTS in app.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECT SLIDES (Populated dynamically from PROJECTS in app.js — 1 full-screen scroll per project) -->
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

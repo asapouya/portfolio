@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   POUYA FEIZOLLAHI — Software Engineer Portfolio
+   Inspired by daddyyankee.com:
+   - Full-viewport scroll-snap chapters (each scroll = 1 project)
+   - Monumental ultra-condensed poster typography + italic serif metadata
+   - Framed editorial centerpiece + vertical hairline timeline dividers
+   - Minimal fixed top chrome adapting to each project's native palette
+   ========================================================================== */
+
+:root {
+  /* Daddy Yankee palette: cream field, red name, blue frame, yellow accent */
+  --dy-cream: #ece8dc;
+  --dy-blue: #3465a7;
+  --dy-blue-dark: #17376f;
+  --dy-blue-mid: #244a98;
+  --dy-red: #e4332a;
+  --dy-yellow: #efee32;
+  --dy-black: #000000;
+  --bone-bg: var(--dy-cream);
+  --bone-ink: var(--dy-blue-dark);
+  --bone-muted: #3d3a34;
+  --accent-gold-deep: var(--dy-red);
+  --accent-gold: var(--dy-yellow);
+  --accent-crimson: var(--dy-red);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-fa: "Vazirmatn", sans-serif;
+  --ease-lux: cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dy-blue);
+  color: var(--dy-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-fa);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Fixed Minimal Top Chrome (Daddy Yankee Style)
+   ========================================================================== */
+.dy-chrome {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 3.2vw, 2.75rem);
+  color: var(--bone-ink);
+  pointer-events: none;
+  transition: color 0.35s var(--ease-lux);
+}
+
+.dy-chrome[data-theme="dark"] {
+  color: #f5ede0;
+}
+
+.dy-chrome[data-theme="cream"] {
+  color: var(--dy-blue-dark);
+}
+
+.dy-chrome[data-theme="blue"] {
+  color: var(--dy-cream);
+}
+
+.dy-chrome.is-menu-open {
+  color: var(--dy-cream);
+}
+
+.dy-chrome-left,
+.dy-chrome-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.8vw, 2.5rem);
+  pointer-events: auto;
+}
+
+.dy-chrome-right {
+  justify-content: flex-end;
+}
+
+.dy-chrome-link,
+.dy-chrome-btn,
+.dy-chrome-counter {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0.25rem 0;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.dy-chrome-link:hover,
+.dy-chrome-btn:hover {
+  opacity: 1;
+}
+
+.dy-lang-btn {
+  min-width: 1.8rem;
+  letter-spacing: 0.12em;
+}
+
+html[lang="fa"] .dy-chrome-link,
+html[lang="fa"] .dy-chrome-btn,
+html[lang="fa"] .dy-chrome-counter,
+html[lang="fa"] .dy-lang-btn {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-fa);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+html[lang="fa"] .dy-lang-btn {
+  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+}
+
+.dy-chrome-counter {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+.dy-monogram {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: transform 0.25s var(--ease-lux);
+}
+
+.dy-monogram:hover {
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Full-Screen Poster Menu Overlay
+   ========================================================================== */
+.dy-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: var(--dy-blue);
+  color: var(--dy-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-lux);
+}
+
+.dy-menu-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dy-menu-inner {
+  width: 100%;
+  max-width: 820px;
+}
+
+.dy-menu-kicker {
+  margin: 0 0 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--dy-yellow);
+}
+
+.dy-menu-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.dy-menu-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(236, 232, 220, 0.28);
+  transition: padding-inline-start 0.25s var(--ease-lux), color 0.25s ease;
+}
+
+.dy-menu-item:last-child {
+  border-bottom: 1px solid rgba(236, 232, 220, 0.28);
+}
+
+.dy-menu-item:hover {
+  padding-inline-start: 0.75rem;
+  color: var(--dy-yellow);
+}
+
+.dy-menu-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--dy-yellow);
+}
+
+.dy-menu-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+html[lang="fa"] .dy-menu-kicker,
+html[lang="fa"] .dy-menu-title,
+html[lang="fa"] .dy-menu-meta,
+html[lang="fa"] .dy-menu-num {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+html[lang="fa"] .dy-menu-title {
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4.2vw, 3rem);
+}
+
+.dy-menu-meta {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--dy-cream);
+}
+
+/* ==========================================================================
+   Right Vertical Slide Rail
+   ========================================================================== */
+.dy-rail {
+  position: fixed;
+  inset-inline-end: clamp(0.85rem, 2.2vw, 1.85rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  color: var(--bone-ink);
+  transition: color 0.35s ease;
+}
+
+.dy-rail[data-theme="dark"] {
+  color: #f5ede0;
+}
+
+.dy-rail[data-theme="cream"] {
+  color: var(--dy-blue-dark);
+}
+
+.dy-rail[data-theme="blue"] {
+  color: var(--dy-cream);
+}
+
+.dy-rail-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  color: inherit;
+  opacity: 0.38;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dy-rail-dot::after {
+  content: "";
+  width: 6px;
+  height: 20px;
+  border-radius: 9999px;
+  background: currentColor;
+  transition: height 0.3s var(--ease-lux), background-color 0.3s ease;
+}
+
+.dy-rail-dot span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+}
+
+html[dir="rtl"] .dy-rail-dot {
+  flex-direction: row-reverse;
+}
+
+html[lang="fa"] .dy-rail-dot span {
+  font-family: var(--font-fa);
+  font-style: normal;
+}
+
+.dy-rail-dot.is-active {
+  opacity: 1;
+}
+
+.dy-rail-dot.is-active::after {
+  height: 36px;
+}
+
+/* ==========================================================================
+   Full-Viewport Vertical Scroll-Snap Container (Each Scroll = 1 Project)
+   ========================================================================== */
+.dy-scroller {
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.dy-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.dy-slide {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8vh, 5.5rem) clamp(1.5rem, 4.5vw, 4.5rem) clamp(2.25rem, 4vh, 3rem);
+}
+
+/* ==========================================================================
+   SLIDE 00 — INTRO / ABOUT ME + STACKED PROJECT INDEX
+   Direct visual homage to daddyyankee.com's centerpiece + stacked index
+   ========================================================================== */
+.dy-slide-intro {
+  background: var(--dy-blue);
+  color: var(--dy-cream);
+}
+
+.dy-intro-stage {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.55rem, 1.4vh, 1rem);
+}
+
+.dy-hero-title {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.dy-hero-date {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+  line-height: 1;
+  color: var(--dy-yellow);
+}
+
+html[lang="fa"] .dy-hero-date,
+html[lang="fa"] .dy-hero-kicker,
+html[lang="fa"] .dy-intro-statement {
+  font-family: var(--font-fa);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.dy-hero-name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5.8rem, 18vw, 12rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--dy-yellow);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+html[lang="fa"] .dy-hero-name {
+  font-family: var(--font-fa);
+  font-weight: 800;
+  font-size: clamp(4.6rem, 16vw, 9.6rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dy-hero-kicker {
+  margin: 0;
+  color: var(--dy-cream);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[lang="fa"] .dy-hero-kicker {
+  font-size: 0.95rem;
+  text-transform: none;
+}
+
+/* Exact Intro Statement */
+.dy-intro-statement {
+  margin: 0.2rem 0 0;
+  max-width: 720px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--dy-cream);
+}
+
+/* Stacked Condensed Project List (Daddy Yankee chapter list) */
+.dy-project-index {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.dy-index-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.dy-index-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--dy-cream);
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+html[lang="fa"] .dy-index-name {
+  font-family: var(--font-fa);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-transform: none;
+}
+
+html[lang="fa"] .dy-index-meta {
+  font-family: var(--font-fa);
+  font-style: normal;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.dy-index-row:hover .dy-index-name,
+.dy-index-row:hover .dy-index-meta {
+  color: var(--dy-yellow);
+}
+
+.dy-index-meta {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.82rem, 1.05vw, 1rem);
+  line-height: 1.25;
+  color: var(--dy-cream);
+  margin-top: 0.15rem;
+  white-space: normal;
+}
+
+/* Signature — LABEL — Cue */
+.dy-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: transparent;
+  border: none;
+  color: var(--dy-red);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+  transition: gap 0.25s var(--ease-lux);
+}
+
+.dy-scroll-cue:hover {
+  gap: 1.2rem;
+}
+
+html[lang="fa"] .dy-scroll-cue {
+  font-family: var(--font-fa);
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.dy-cue-line {
+  width: 42px;
+  height: 2px;
+  background: currentColor;
+}
+
+/* ==========================================================================
+   PROJECT SLIDES (Each Scroll = One Project, Styled in That App's Language!)
+   Direct structural homage to daddyyankee.com's giant numeral + vertical line + framed visual
+   ========================================================================== */
+.dy-project-slide {
+  transition: background-color 0.5s ease;
+}
+
+/* Native Project Theme 01: TALASHIM (Obsidian + Champagne Gold) */
+.dy-slide-talashim {
+  background:
+    radial-gradient(95% 60% at 75% 0%, rgba(214, 178, 108, 0.22), transparent 60%),
+    #12100d;
+  color: #f5ede0;
+  --slide-accent: #d6b26c;
+  --slide-accent-strong: #f3e4bf;
+  --slide-muted: #b2a28e;
+  --slide-line: rgba(228, 198, 142, 0.28);
+  --slide-frame-border: #d6b26c;
+  --slide-frame-bg: #1c1813;
+  --slide-pill-bg: rgba(28, 24, 19, 0.85);
+  --slide-pill-border: rgba(228, 198, 142, 0.25);
+  --slide-cta-bg: linear-gradient(135deg, #f6e4b2 0%, #d6b26c 55%, #9c7835 100%);
+  --slide-cta-ink: #1a140e;
+}
+
+/* Native Project Theme 02: BAPET (Crisp White + Blush Pink & Mint Pastel + Black) */
+.dy-slide-bapet {
+  background:
+    radial-gradient(55% 65% at 15% 15%, rgba(252, 207, 209, 0.42), transparent 65%),
+    radial-gradient(55% 65% at 88% 85%, rgba(197, 242, 227, 0.48), transparent 65%),
+    #ffffff;
+  color: #0c0c0c;
+  --slide-accent: #0c0c0c;
+  --slide-accent-strong: #9e5c5f;
+  --slide-muted: #62666d;
+  --slide-line: rgba(12, 12, 12, 0.16);
+  --slide-frame-border: #fccfd1;
+  --slide-frame-bg: #f7f7f7;
+  --slide-pill-bg: #fbe7e8;
+  --slide-pill-border: #fccfd1;
+  --slide-cta-bg: #000000;
+  --slide-cta-ink: #ffffff;
+}
+
+/* Native Project Theme 03: DIDNEGAR (White + Orange + Navy) */
+.dy-slide-didnegar {
+  background:
+    radial-gradient(50% 60% at 88% 12%, rgba(242, 101, 34, 0.16), transparent 62%),
+    #ffffff;
+  color: #161616;
+  --slide-accent: #f26522;
+  --slide-accent-strong: #103d6d;
+  --slide-muted: #5c6570;
+  --slide-line: rgba(16, 61, 109, 0.18);
+  --slide-frame-border: #f26522;
+  --slide-frame-bg: #061018;
+  --slide-pill-bg: #fff1ea;
+  --slide-pill-border: #f6c7b0;
+  --slide-cta-bg: #f26522;
+  --slide-cta-ink: #ffffff;
+}
+
+.dy-slide-didnegar .dy-visual-frame-link {
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -24px rgba(16, 61, 109, 0.45);
+}
+
+.dy-slide-didnegar .dy-visual-frame-inner {
+  aspect-ratio: 5000 / 1600;
+  background: #061018;
+}
+
+.dy-slide-didnegar .dy-visual-frame-inner.is-contain img {
+  padding: 0;
+  object-position: center;
+}
+
+.dy-slide-didnegar .dy-open-project-btn {
+  border-radius: 8px;
+}
+
+/* Native Project Theme 04: HANOOZ KHOOBE (Teal #056365) */
+.dy-slide-hanooz {
+  background:
+    radial-gradient(55% 60% at 80% 10%, rgba(255, 255, 255, 0.08), transparent 60%),
+    #056365;
+  color: #f4fbfb;
+  --slide-accent: #ffffff;
+  --slide-accent-strong: #d7f0f0;
+  --slide-muted: #d5e6e6;
+  --slide-line: rgba(255, 255, 255, 0.28);
+  --slide-frame-border: rgba(255, 255, 255, 0.55);
+  --slide-frame-bg: #044e50;
+  --slide-pill-bg: rgba(255, 255, 255, 0.1);
+  --slide-pill-border: rgba(255, 255, 255, 0.28);
+  --slide-cta-bg: #ffffff;
+  --slide-cta-ink: #056365;
+}
+
+.dy-slide-hanooz .dy-visual-frame-link {
+  border-radius: 22px;
+}
+
+.dy-slide-hanooz .dy-visual-frame-inner {
+  background: #ffffff;
+}
+
+.dy-slide-hanooz .dy-visual-frame-inner.is-contain img {
+  padding: 0.8rem 1.2rem 0.4rem;
+  object-position: center;
+}
+
+.dy-slide-hanooz .dy-open-project-btn {
+  border-radius: 999px;
+}
+
+/* Native Project Theme 05: MAJARA (White + Rust #9a312d) */
+.dy-slide-majara {
+  background:
+    radial-gradient(50% 55% at 85% 15%, rgba(154, 49, 45, 0.1), transparent 62%),
+    #ffffff;
+  color: #111111;
+  --slide-accent: #9a312d;
+  --slide-accent-strong: #9a312d;
+  --slide-muted: #5f5654;
+  --slide-line: rgba(154, 49, 45, 0.22);
+  --slide-frame-border: #9a312d;
+  --slide-frame-bg: #f7f4f3;
+  --slide-pill-bg: #f8eceb;
+  --slide-pill-border: #e4c8c6;
+  --slide-cta-bg: #9a312d;
+  --slide-cta-ink: #ffffff;
+}
+
+.dy-slide-majara .dy-visual-frame-link {
+  border-radius: 12px;
+}
+
+.dy-slide-majara .dy-visual-frame-inner {
+  background: #ffffff;
+}
+
+.dy-slide-majara .dy-visual-frame-inner.is-contain img {
+  padding: 0.6rem;
+  object-position: center;
+}
+
+.dy-slide-majara .dy-open-project-btn {
+  border-radius: 8px;
+}
+
+/* Native Project Theme 06: T-LEARNING (White + Teal + Coral) */
+.dy-slide-tlearning {
+  background:
+    radial-gradient(50% 60% at 86% 12%, rgba(37, 189, 190, 0.2), transparent 62%),
+    radial-gradient(40% 50% at 8% 92%, rgba(243, 112, 96, 0.12), transparent 62%),
+    #ffffff;
+  color: #1d2b2c;
+  --slide-accent: #25bdbe;
+  --slide-accent-strong: #0f7778;
+  --slide-muted: #566465;
+  --slide-line: rgba(15, 119, 120, 0.22);
+  --slide-frame-border: #25bdbe;
+  --slide-frame-bg: #ffffff;
+  --slide-pill-bg: #e3f4f4;
+  --slide-pill-border: #b5e2e2;
+  --slide-cta-bg: #d64a38;
+  --slide-cta-ink: #ffffff;
+}
+
+.dy-slide-tlearning .dy-visual-frame-link {
+  border-radius: 12px;
+}
+
+.dy-slide-tlearning .dy-visual-frame-inner {
+  background: #ffffff;
+}
+
+.dy-slide-tlearning .dy-open-project-btn {
+  border-radius: 8px;
+}
+
+/* Split Editorial Layout (Daddy Yankee 1992-style giant number + vertical divider column) */
+.dy-project-grid {
+  width: 100%;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.dy-project-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.dy-chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--slide-accent-strong);
+}
+
+html[lang="fa"] .dy-chapter-kicker {
+  font-family: var(--font-fa);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.dy-giant-number {
+  font-family: var(--font-display);
+  font-size: clamp(6.5rem, 16vw, 15rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--slide-accent);
+  user-select: none;
+}
+
+.dy-number-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  max-width: 100%;
+}
+
+.dy-app-logo {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: clamp(48px, 6vw, 84px);
+  max-width: min(240px, 50vw);
+  object-fit: contain;
+}
+
+.dy-slide-talashim .dy-app-logo {
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1px solid var(--slide-line);
+  border-radius: 50%;
+  background: #faf6f0;
+}
+
+/* Dark teal mark in a mostly empty square: white tile, cropped to the artwork */
+.dy-slide-hanooz .dy-app-logo {
+  aspect-ratio: 2;
+  object-fit: cover;
+  object-position: 50% 31%;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.dy-project-display-name {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+html[lang="fa"] .dy-giant-number,
+html[lang="fa"] .dy-project-display-name {
+  font-family: var(--font-fa);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="fa"] .dy-project-display-name {
+  line-height: 1.15;
+}
+
+.dy-client-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.15rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--slide-line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.dy-client-mark img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+.dy-client-mark span {
+  color: var(--slide-accent-strong);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+html[lang="fa"] .dy-client-mark span {
+  font-family: var(--font-fa);
+}
+
+.dy-project-fa-name {
+  font-family: var(--font-fa);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--slide-muted);
+}
+
+.dy-project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.dy-project-pill {
+  padding: 0.32rem 0.78rem;
+  border-radius: 9999px;
+  background: var(--slide-pill-bg);
+  border: 1px solid var(--slide-pill-border);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.dy-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 1.15rem;
+}
+
+.dy-open-project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.88rem 1.65rem;
+  border-radius: 9999px;
+  background: var(--slide-cta-bg);
+  color: var(--slide-cta-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.25s var(--ease-lux), filter 0.25s ease;
+}
+
+html[lang="fa"] .dy-open-project-btn,
+html[lang="fa"] .dy-project-pill,
+html[lang="fa"] .dy-frame-caption,
+html[lang="fa"] .dy-project-summary,
+html[lang="fa"] .dy-project-fa-name {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dy-slide-bapet .dy-open-project-btn {
+  border-radius: 14px;
+}
+
+.dy-open-project-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.dy-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--slide-accent-strong);
+}
+
+.dy-live-link::before,
+.dy-live-link::after {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Right Column: Daddy Yankee Vertical Hairline Timeline + Framed Project Visual + Story */
+.dy-project-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  position: relative;
+}
+
+.dy-vertical-stem {
+  width: 1.5px;
+  height: clamp(28px, 5vh, 54px);
+  background: var(--slide-line);
+  margin-inline-start: 1.25rem;
+}
+
+.dy-project-summary {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--slide-muted);
+  max-width: 540px;
+}
+
+.dy-project-summary strong {
+  color: inherit;
+  font-weight: 600;
+}
+
+.dy-visual-frame-link {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  padding: 8px;
+  border: 2px solid var(--slide-frame-border);
+  background: var(--slide-frame-bg);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-lux), box-shadow 0.45s var(--ease-lux);
+}
+
+.dy-slide-bapet .dy-visual-frame-link {
+  border-radius: 24px;
+  box-shadow: 0 20px 44px -22px rgba(66, 66, 66, 0.35);
+}
+
+.dy-slide-talashim .dy-visual-frame-link {
+  border-radius: 18px;
+  box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.8);
+}
+
+.dy-visual-frame-link:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.dy-visual-frame-inner {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--slide-frame-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dy-visual-frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-lux);
+}
+
+.dy-visual-frame-inner.is-contain img {
+  object-fit: contain;
+  padding: 0.5rem 1rem 0;
+  object-position: center bottom;
+}
+
+.dy-visual-frame-link:hover .dy-visual-frame-inner img {
+  transform: scale(1.04);
+}
+
+.dy-frame-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.4rem 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slide-muted);
+}
+
+/* Entrance Motion on Active Slide */
+.dy-slide .dy-project-left,
+.dy-slide .dy-project-right {
+  opacity: 0.35;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease-lux), transform 0.65s var(--ease-lux);
+}
+
+.dy-slide.is-visible .dy-project-left,
+.dy-slide.is-visible .dy-project-right {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-height: 820px) {
+  .dy-slide-intro {
+    padding-top: 4.6rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .dy-hero-name {
+    font-size: clamp(4.8rem, 16vw, 9rem);
+  }
+
+  html[lang="fa"] .dy-hero-name {
+    font-size: clamp(3.6rem, 12vw, 6.4rem);
+  }
+
+  .dy-index-name {
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+  }
+
+  .dy-intro-statement {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 960px), (max-height: 820px) {
+  .dy-project-slide {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-top: 5.1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .dy-giant-number {
+    font-size: clamp(3.6rem, 14vw, 6.2rem);
+  }
+
+  .dy-project-display-name {
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+  }
+
+  .dy-visual-frame-inner {
+    aspect-ratio: 16 / 9;
+    max-height: 32vh;
+  }
+
+  .dy-project-summary {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .dy-project-actions {
+    margin-top: 0.7rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .dy-hero-date {
+    position: static;
+    margin-bottom: 0.35rem;
+  }
+
+  .dy-hero-title {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dy-hero-name {
+    font-size: clamp(4.4rem, 20vw, 7.6rem);
+  }
+
+  html[lang="fa"] .dy-hero-name {
+    font-size: clamp(3.6rem, 17.5vw, 8.2rem);
+  }
+
+  .dy-index-name {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .dy-project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .dy-giant-number {
+    font-size: clamp(4.2rem, 14vw, 7rem);
+  }
+
+  .dy-vertical-stem {
+    display: none;
+  }
+
+  .dy-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dy-chrome-link:first-child {
+    display: none;
+  }
+
+  .dy-chrome-right {
+    gap: 0.85rem;
+  }
+
+  .dy-index-meta {
+    display: none;
+  }
+
+  .dy-intro-statement {
+    font-size: 0.98rem;
+    padding-inline: 0.4rem;
+  }
+
+  .dy-menu-item {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .dy-menu-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 960px), (max-height: 820px) {
+  .dy-slide-didnegar .dy-visual-frame-inner {
+    aspect-ratio: 5000 / 1600;
+    max-height: none;
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماجرا | کافه، سفارش و کلاب — پویا فیض‌اللهی</title>
+  <meta name="description" content="در ماجرا روی انتخاب شعبه، منو، سفارش میز، پرداخت و کلاب عضویت کار کردم." />
+  <script>
+    (function () {
+      var lang = "fa";
+      try { if (localStorage.getItem("portfolio-lang") === "en") lang = "en"; } catch (e) {}
+      var html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === "en" ? "ltr" : "rtl";
+      html.dataset.lang = lang;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="majara.css" />
+</head>
+<body>
+  <header class="mj-header">
+    <div class="mj-container mj-header-inner">
+      <div class="mj-header-start">
+        <a href="../index.html#slide-majara" class="mj-back-btn">
+          <span aria-hidden="true" data-i18n="back.arrow">→</span>
+          <span data-i18n="back.label">بازگشت به پورتفولیو</span>
+        </a>
+        <img src="../assets/majara/logo.png" alt="لوگوی ماجرا" class="mj-logo" data-i18n-attr="alt:logo.alt" />
+      </div>
+
+      <nav class="mj-nav" data-i18n-attr="aria-label:nav.aria" aria-label="امکانات ماجرا">
+        <a href="#features" data-i18n="nav.features">امکانات</a>
+      </nav>
+
+      <div class="mj-header-end">
+        <button type="button" class="mj-lang-btn" data-lang-toggle aria-label="Switch language to English">EN</button>
+        <a href="https://majara.io" target="_blank" rel="noopener noreferrer" class="mj-btn mj-btn-sm">
+          <span data-i18n="open.site">مشاهده محصول</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mj-hero">
+      <div class="mj-container">
+        <div class="mj-hero-card">
+          <div class="mj-hero-copy">
+            <span class="mj-eyebrow" data-i18n="hero.eyebrow">پروژه‌ی ۰۵ · کافه و فضای کار</span>
+            <p class="mj-subtitle" data-i18n="hero.subtitle">قهوه، بازی، کار و معاشرت</p>
+            <h1 class="mj-hero-title" data-i18n="hero.title">روی ماجرا کار کردم؛ انتخاب شعبه، سفارش کافه و کلاب عضویت</h1>
+            <p class="mj-hero-desc" data-i18n="hero.desc">
+              مشتری شعبه را انتخاب می‌کند، از منو سفارش می‌دهد و سر میز، بیرون‌بر یا با ارسال تحویل می‌گیرد. پرداخت با درگاه بانکی یا کیف پول است و سطح عضویت روی سفارش تخفیف می‌گذارد.
+            </p>
+            <div class="mj-hero-actions">
+              <a href="#features" class="mj-btn">
+                <span data-i18n="hero.ctaFeatures">دیدن امکانات</span>
+              </a>
+              <a href="https://majara.io" target="_blank" rel="noopener noreferrer" class="mj-btn mj-btn-ghost">
+                <span data-i18n="hero.ctaSite">محصول زنده</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="mj-hero-visual">
+            <img src="../assets/majara/landing.png" alt="تصویر فضای کافه و کار ماجرا" data-i18n-attr="alt:hero.alt" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mj-section" id="features">
+      <div class="mj-container">
+        <div class="mj-section-head">
+          <h2 data-i18n="features.title">امکانات ماجرا</h2>
+          <p data-i18n="features.sub">مشتری با همین امکانات شعبه را انتخاب می‌کند، سفارش می‌دهد و عضویتش را نگه می‌دارد.</p>
+        </div>
+
+        <ul class="mj-feature-list">
+          <li>
+            <strong data-i18n="branch.title">انتخاب شعبه</strong>
+            <span data-i18n="branch.body">مشتری یکی از شعبه‌های ماجرا را انتخاب می‌کند و وارد همان کافه می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="menu.title">منوی کافه</strong>
+            <span data-i18n="menu.body">نوشیدنی‌ها و خوراکی‌های هر شعبه در منو دیده می‌شوند.</span>
+          </li>
+          <li>
+            <strong data-i18n="table.title">سفارش سر میز</strong>
+            <span data-i18n="table.body">سفارش به میز وصل می‌شود و همان‌جا تحویل داده می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="take.title">بیرون‌بر و ارسال</strong>
+            <span data-i18n="take.body">مشتری می‌تواند سفارش را بیرون‌بر بگیرد یا ارسال را انتخاب کند.</span>
+          </li>
+          <li>
+            <strong data-i18n="pay.title">پرداخت بانکی</strong>
+            <span data-i18n="pay.body">مبلغ سفارش از درگاه بانکی پرداخت می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="wallet.title">کیف پول</strong>
+            <span data-i18n="wallet.body">کیف پول شارژ می‌شود و سفارش از موجودی همان حساب پرداخت می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="voucher.title">کد تخفیف</strong>
+            <span data-i18n="voucher.body">کد تخفیف روی سفارش اعمال می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="bundle.title">بسته خرید</strong>
+            <span data-i18n="bundle.body">بسته‌های آماده خریده می‌شوند و در سفارش استفاده می‌شوند.</span>
+          </li>
+          <li>
+            <strong data-i18n="club.title">کلاب ماجرا</strong>
+            <span data-i18n="club.body">سطح عضویت با خرید بالاتر می‌رود و روی سفارش تخفیف می‌گذارد.</span>
+          </li>
+          <li>
+            <strong data-i18n="otp.title">ورود با کد پیامکی</strong>
+            <span data-i18n="otp.body">ورود و ثبت‌نام با شماره موبایل و کد پیامکی انجام می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="orders.title">سفارش‌های من</strong>
+            <span data-i18n="orders.body">سفارش‌ها و پرداخت‌ها در حساب مشتری می‌مانند.</span>
+          </li>
+          <li>
+            <strong data-i18n="gift.title">سفارش هدیه</strong>
+            <span data-i18n="gift.body">سفارش را می‌توان برای شخص دیگری ثبت کرد.</span>
+          </li>
+          <li>
+            <strong data-i18n="network.title">شبکه‌سازی</strong>
+            <span data-i18n="network.body">پروفایل اعضا دیده می‌شود تا آدم‌ها همدیگر را پیدا کنند.</span>
+          </li>
+          <li>
+            <strong data-i18n="blog.title">وبلاگ</strong>
+            <span data-i18n="blog.body">نوشته‌های ماجرا خوانده می‌شوند و می‌توان آن‌ها را پسندید.</span>
+          </li>
+          <li>
+            <strong data-i18n="support.title">پشتیبانی</strong>
+            <span data-i18n="support.body">درخواست پشتیبانی یا خدمات به‌صورت تیکت ثبت می‌شود.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mj-footer">
+    <div class="mj-container mj-footer-inner">
+      <a href="../index.html" class="mj-footer-card">
+        <span data-i18n="footer.backKicker">→ بازگشت به فهرست پروژه‌ها</span>
+        <strong data-i18n="footer.backTitle">پورتفولیوی پویا فیض‌اللهی</strong>
+      </a>
+      <a href="hanooz.html" class="mj-footer-card mj-footer-prev">
+        <span data-i18n="footer.prevKicker">پروژه‌ی قبلی ←</span>
+        <strong data-i18n="footer.prevTitle">هنوز خوبه — رزرو سورپرایز بگ</strong>
+      </a>
+      <a href="tlearning.html" class="mj-footer-card mj-footer-next">
+        <span data-i18n="footer.nextKicker">پروژه‌ی بعدی ←</span>
+        <strong data-i18n="footer.nextTitle">تی‌لرنینگ — دوره و رویداد آنلاین</strong>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script>
+    startI18n(MAJARA_I18N);
+  </script>
+</body>
+</html>

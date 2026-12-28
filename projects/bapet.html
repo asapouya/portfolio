@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باپت | چت، تماس تصویری و تماس تلفنی — پویا فیض‌اللهی</title>
+  <meta name="description" content="در باپت چت، تماس تصویری و تماس تلفنی را برای مشاوره‌ی دامپزشک و صاحب حیوان ساختم." />
+  <script>
+    (function () {
+      var lang = "fa";
+      try { if (localStorage.getItem("portfolio-lang") === "en") lang = "en"; } catch (e) {}
+      var html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === "en" ? "ltr" : "rtl";
+      html.dataset.lang = lang;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bapet.css" />
+</head>
+<body>
+  <header class="bp-header">
+    <div class="bp-container bp-header-inner">
+      <div class="bp-header-start">
+        <a href="../index.html#slide-bapet" class="bp-back-btn">
+          <span aria-hidden="true" data-i18n="back.arrow">→</span>
+          <span data-i18n="back.label">بازگشت به پورتفولیو</span>
+        </a>
+        <div class="bp-brand">
+          <img src="../assets/bapet/logo.avif" alt="لوگوی باپت" class="bp-logo" data-i18n-attr="alt:logo.alt" />
+        </div>
+      </div>
+
+      <nav class="bp-nav" data-i18n-attr="aria-label:nav.aria" aria-label="امکانات مشاوره‌ی باپت">
+        <a href="#features" data-i18n="nav.features">امکانات</a>
+      </nav>
+
+      <div class="bp-header-end">
+        <button type="button" class="bp-lang-btn" data-lang-toggle aria-label="Switch language to English">EN</button>
+        <a href="https://bapet.co" target="_blank" rel="noopener noreferrer" class="bp-btn-black bp-btn-sm">
+          <span data-i18n="open.site">مشاهده محصول</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bp-hero">
+      <div class="bp-container">
+        <div class="bp-hero-card">
+          <div class="bp-hero-copy">
+            <span class="bp-eyebrow-pill" data-i18n="hero.eyebrow">پروژه‌ی ۰۲ · مشاوره‌ی دامپزشکی</span>
+            <p class="bp-subtitle-line" data-i18n="hero.subtitle">گفتگوی دامپزشک و صاحب حیوان</p>
+            <h1 class="bp-hero-title" data-i18n="hero.title">چت، تماس تصویری و تماس تلفنی را برای مشاوره‌ی دامپزشکی ساختم</h1>
+            <p class="bp-hero-desc" data-i18n="hero.desc">
+              در باپت راه حرف زدن دامپزشک و صاحب حیوان را داخل خود محصول ساختم. برای هر مشاوره یکی از سه راه انتخاب می‌شود: چت، تماس تصویری یا تماس تلفنی. جلسه به همان نوبت وصل است و هر دو طرف از حساب خودشان وارد می‌شوند.
+            </p>
+            <div class="bp-hero-actions">
+              <a href="#features" class="bp-btn-black">
+                <span data-i18n="hero.ctaFeatures">دیدن امکانات</span>
+              </a>
+              <a href="https://bapet.co" target="_blank" rel="noopener noreferrer" class="bp-btn-blush">
+                <span data-i18n="hero.ctaSite">محصول زنده</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bp-hero-visual">
+            <img src="../assets/bapet/cat-app.avif" alt="رابط اپلیکیشن باپت برای مشاوره‌ی آنلاین" class="bp-cat-art" data-i18n-attr="alt:hero.alt" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bp-section" id="features">
+      <div class="bp-container">
+        <div class="bp-section-head">
+          <h2 data-i18n="features.title">امکانات مشاوره</h2>
+          <p data-i18n="features.sub">صاحب حیوان و دامپزشک با همین امکانات داخل خود محصول با هم در ارتباط می‌مانند.</p>
+        </div>
+
+        <ul class="bp-feature-list">
+          <li>
+            <strong data-i18n="chat.title">چت متنی</strong>
+            <span data-i18n="chat.body">صاحب حیوان و دامپزشک داخل همان نوبت پیام رد و بدل می‌کنند و گفتگو ذخیره می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="video.title">تماس تصویری</strong>
+            <span data-i18n="video.body">اگر لازم باشد حیوان دیده شود، هر دو طرف روی همان نوبت وارد تماس تصویری می‌شوند.</span>
+          </li>
+          <li>
+            <strong data-i18n="voip.title">تماس تلفنی</strong>
+            <span data-i18n="voip.body">برای مشاوره‌ی صوتی، تماس بین دامپزشک و صاحب حیوان تا پایان زمان نوبت برقرار می‌شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="calendar.title">تقویم نوبت</strong>
+            <span data-i18n="calendar.body">دامپزشک و صاحب حیوان نوبت‌های مشاوره را در تقویم خودشان می‌بینند.</span>
+          </li>
+          <li>
+            <strong data-i18n="dates.title">انتخاب تاریخ بدون تداخل</strong>
+            <span data-i18n="dates.body">زمان آزاد انتخاب می‌شود و نوبت‌های گرفته‌شده روی هم نمی‌افتند.</span>
+          </li>
+          <li>
+            <strong data-i18n="bank.title">درگاه بانکی</strong>
+            <span data-i18n="bank.body">صاحب حیوان هزینه‌ی مشاوره یا شارژ حساب را از درگاه بانکی پرداخت می‌کند.</span>
+          </li>
+          <li>
+            <strong data-i18n="kyc.title">احراز هویت</strong>
+            <span data-i18n="kyc.body">کد ملی، تاریخ تولد و شماره همراه بررسی می‌شود تا حساب تأیید شود.</span>
+          </li>
+          <li>
+            <strong data-i18n="notice.title">خبر شروع جلسه</strong>
+            <span data-i18n="notice.body">وقتی چت یا تماس تصویری شروع شود، هر دو طرف خبردار می‌شوند و لینک ورود خودشان را می‌گیرند.</span>
+          </li>
+          <li>
+            <strong data-i18n="sides.title">ورود از دو سمت</strong>
+            <span data-i18n="sides.body">صاحب حیوان و دامپزشک هر کدام از حساب خودشان وارد همان مشاوره می‌شوند.</span>
+          </li>
+          <li>
+            <strong data-i18n="end.title">پایان مشاوره</strong>
+            <span data-i18n="end.body">دامپزشک جلسه را با یک توضیح کوتاه می‌بندد.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bp-footer">
+    <div class="bp-container bp-footer-inner">
+      <a href="../index.html" class="bp-footer-card">
+        <span data-i18n="footer.backKicker">→ بازگشت به فهرست پروژه‌ها</span>
+        <strong data-i18n="footer.backTitle">پورتفولیوی پویا فیض‌اللهی</strong>
+      </a>
+
+      <a href="talashim.html" class="bp-footer-card bp-footer-prev">
+        <span data-i18n="footer.prevKicker">پروژه‌ی قبلی ←</span>
+        <strong data-i18n="footer.prevTitle">طلاشیم — مهندسی معامله طلا</strong>
+      </a>
+
+      <a href="didnegar.html" class="bp-footer-card bp-footer-next">
+        <span data-i18n="footer.nextKicker">پروژه‌ی بعدی ←</span>
+        <strong data-i18n="footer.nextTitle">دیدنگار — فروشگاه لوازم عکاسی</strong>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script>
+    startI18n(BAPET_I18N);
+  </script>
+</body>
+</html>

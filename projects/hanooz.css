@@ -1,0 +1,364 @@
+/* ==========================================================================
+   HANOOZ KHOOBE PROJECT PAGE — hanoozkhoobe.ir visual language
+   Teal #056365, ink #1f2a2a, white field, Vazirmatn
+   ========================================================================== */
+
+:root {
+  --hk-bg: #ffffff;
+  --hk-paper: #f4f7f7;
+  --hk-line: #d7e2e2;
+  --hk-ink: #1f2a2a;
+  --hk-muted: #5d6c6c;
+  --hk-teal: #056365;
+  --hk-teal-soft: #e7f3f3;
+  --font-fa: "Vazirmatn", Tahoma, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  font-family: var(--font-fa);
+  background: var(--hk-bg);
+  color: var(--hk-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--hk-bg);
+  color: var(--hk-ink);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hk-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 3vw, 2.2rem);
+}
+
+.hk-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--hk-ink);
+  border-bottom: 1px solid var(--hk-line);
+}
+
+.hk-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.hk-header-start,
+.hk-header-end,
+.hk-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hk-back-btn,
+.hk-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--hk-line);
+  background: #fff;
+  color: var(--hk-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.hk-lang-btn {
+  min-width: 3rem;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.hk-back-btn:hover,
+.hk-lang-btn:hover {
+  border-color: var(--hk-teal);
+  color: var(--hk-teal);
+}
+
+.hk-logo {
+  height: 48px;
+  width: auto;
+}
+
+.hk-nav a {
+  color: var(--hk-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hk-nav a:hover {
+  color: var(--hk-teal);
+}
+
+.hk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--hk-teal);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hk-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.hk-btn-sm {
+  padding: 0.48rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.hk-btn-ghost {
+  background: #fff;
+  color: var(--hk-ink);
+  border: 1px solid var(--hk-line);
+}
+
+.hk-btn-ghost:hover {
+  border-color: var(--hk-teal);
+  color: var(--hk-teal);
+  filter: none;
+}
+
+.hk-hero {
+  padding: clamp(1.5rem, 4vh, 2.6rem) 0 clamp(2rem, 5vh, 3rem);
+}
+
+.hk-hero-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.7fr;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  align-items: center;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 28px;
+  background: var(--hk-teal);
+  color: #fff;
+}
+
+.hk-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hk-subtitle {
+  margin: 0 0 0.35rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hk-hero-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.55rem, 3.3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.hk-hero-desc {
+  margin: 0 0 1.25rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+}
+
+.hk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.hk-hero .hk-btn {
+  background: #fff;
+  color: var(--hk-teal);
+}
+
+.hk-hero .hk-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.hk-hero .hk-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.hk-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hk-hero-visual img {
+  width: min(100%, 280px);
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.18));
+}
+
+.hk-section {
+  padding: 0.4rem 0 3rem;
+}
+
+.hk-section-head {
+  max-width: 40rem;
+  margin-bottom: 1.25rem;
+}
+
+.hk-section-head h2 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+}
+
+.hk-section-head p {
+  margin: 0;
+  color: var(--hk-muted);
+}
+
+.hk-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hk-feature-list li {
+  display: grid;
+  grid-template-columns: 0.7rem 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--hk-line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.hk-feature-list li::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: var(--hk-teal);
+}
+
+.hk-feature-list strong,
+.hk-feature-list span {
+  grid-column: 2;
+}
+
+.hk-feature-list strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 1.02rem;
+}
+
+.hk-feature-list span {
+  display: block;
+  color: var(--hk-muted);
+  font-size: 0.92rem;
+}
+
+.hk-footer {
+  padding: 2rem 0 2.6rem;
+  border-top: 1px solid var(--hk-line);
+  background: var(--hk-paper);
+}
+
+.hk-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hk-footer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: min(100%, 240px);
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--hk-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.hk-footer-card:hover {
+  border-color: var(--hk-teal);
+}
+
+.hk-footer-card span {
+  color: var(--hk-muted);
+  font-size: 0.8rem;
+}
+
+.hk-footer-card strong {
+  font-size: 1rem;
+}
+
+.hk-footer-prev,
+.hk-footer-next {
+  text-align: end;
+}
+
+@media (max-width: 800px) {
+  .hk-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .hk-nav {
+    display: none;
+  }
+
+  .hk-hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hk-hero-title {
+    font-size: 1.5rem;
+  }
+}
