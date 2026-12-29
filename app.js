@@ -312,7 +312,6 @@ function setupStepButtons() {
   // Where a button press is heading, so quick repeated taps each move one more slide.
   let target = null;
   let settleTimer = 0;
-  let framePending = false;
 
   function step(direction) {
     const from = target ?? window.scrollY;
@@ -330,22 +329,28 @@ function setupStepButtons() {
     settleTimer = setTimeout(() => { target = null; }, 200);
   }
 
-  function refresh() {
-    framePending = false;
-    up.disabled = window.scrollY <= EDGE;
-    down.disabled = window.scrollY >= maxScroll() - EDGE;
+  const group = document.getElementById("dyStep");
+
+  // The buttons take the look of the slide directly behind them.
+  function applyTheme() {
+    const rect = group.getBoundingClientRect();
+    const middle = rect.top + rect.height / 2;
+    const behind = slides.find((s) => s.getBoundingClientRect().bottom > middle) || slides[slides.length - 1];
+    const name = behind.id.replace("slide-", "");
+    if (group.dataset.slide !== name) group.dataset.slide = name;
   }
 
-  function queueRefresh() {
-    if (framePending) return;
-    framePending = true;
-    requestAnimationFrame(refresh);
+  function refresh() {
+    up.disabled = window.scrollY <= EDGE;
+    down.disabled = window.scrollY >= maxScroll() - EDGE;
+    applyTheme();
   }
 
   up.addEventListener("click", () => step(-1));
   down.addEventListener("click", () => step(1));
-  window.addEventListener("scroll", () => { settle(); queueRefresh(); }, { passive: true });
-  window.addEventListener("resize", queueRefresh);
+  window.addEventListener("scroll", () => { settle(); refresh(); }, { passive: true });
+  window.addEventListener("resize", refresh);
+  window.addEventListener("load", refresh);
   window.addEventListener("touchmove", () => { target = null; }, { passive: true });
   refresh();
 }
