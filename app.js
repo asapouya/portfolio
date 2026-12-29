@@ -297,6 +297,59 @@ function setupScrollObserver() {
   });
 }
 
+/* Up / down buttons. They work from the scroll position, so they also reach the
+   very end when the last slide is taller than the screen. */
+function setupStepButtons() {
+  const up = document.getElementById("stepUp");
+  const down = document.getElementById("stepDown");
+  if (!up || !down) return;
+
+  const slides = [...document.querySelectorAll(".dy-slide")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+  const EDGE = 8;
+
+  // Where a button press is heading, so quick repeated taps each move one more slide.
+  let target = null;
+  let settleTimer = 0;
+  let framePending = false;
+
+  function step(direction) {
+    const from = target ?? window.scrollY;
+    const tops = slides.map((s) => s.offsetTop);
+    const next = direction > 0
+      ? tops.find((top) => top > from + EDGE) ?? maxScroll()
+      : tops.filter((top) => top < from - EDGE).pop() ?? 0;
+    target = Math.min(next, maxScroll());
+    window.scrollTo({ top: target, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    settle();
+  }
+
+  function settle() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { target = null; }, 200);
+  }
+
+  function refresh() {
+    framePending = false;
+    up.disabled = window.scrollY <= EDGE;
+    down.disabled = window.scrollY >= maxScroll() - EDGE;
+  }
+
+  function queueRefresh() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(refresh);
+  }
+
+  up.addEventListener("click", () => step(-1));
+  down.addEventListener("click", () => step(1));
+  window.addEventListener("scroll", () => { settle(); queueRefresh(); }, { passive: true });
+  window.addEventListener("resize", queueRefresh);
+  window.addEventListener("touchmove", () => { target = null; }, { passive: true });
+  refresh();
+}
+
 function menuLabel(open) {
   const lang = getPortfolioLang();
   if (open) return lookup(MAIN_I18N, lang, "chrome.close");
@@ -344,6 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
   startI18n(MAIN_I18N);
   refreshMainLanguageChrome();
   setupScrollObserver();
+  setupStepButtons();
   setupMenu();
 
   document.addEventListener("portfolio:langchange", () => {

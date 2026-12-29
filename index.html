@@ -121,6 +121,16 @@
     </button>
   </aside>
 
+  <!-- Up / down buttons: previous and next slide -->
+  <div class="dy-step">
+    <button type="button" class="dy-step-btn" id="stepUp" data-i18n-attr="aria-label:step.up" aria-label="اسلاید قبلی" disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button type="button" class="dy-step-btn" id="stepDown" data-i18n-attr="aria-label:step.down" aria-label="اسلاید بعدی">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+
   <!-- Slides: one full-screen scene per project, in the normal page scroll -->
   <main class="dy-scroller" id="dyScroller">
     <!-- SLIDE 00: ABOUT ME + LIST OF PROJECTS -->

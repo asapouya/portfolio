@@ -59,10 +59,6 @@ html.is-menu-open {
   overflow: hidden;
 }
 
-body {
-  overflow-x: clip;
-}
-
 html[lang="fa"] body {
   font-family: var(--font-fa);
 }
@@ -374,6 +370,54 @@ html[lang="fa"] .dy-rail-dot span {
 }
 
 /* ==========================================================================
+   Up / down buttons, bottom corner
+   ========================================================================== */
+.dy-step {
+  position: fixed;
+  inset-inline-end: clamp(0.75rem, 2vw, 1.6rem);
+  bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dy-step-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(236, 232, 220, 0.45);
+  border-radius: 50%;
+  background: var(--dy-blue-dark);
+  color: var(--dy-yellow);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.dy-step-btn:active {
+  background: var(--dy-blue-mid);
+}
+
+@media (hover: hover) {
+  .dy-step-btn:hover {
+    background: var(--dy-blue-mid);
+  }
+}
+
+.dy-step-btn:focus-visible {
+  outline: 3px solid var(--dy-yellow);
+  outline-offset: 2px;
+}
+
+.dy-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ==========================================================================
    Slides: at least one viewport tall, in the page's own scroll
    ========================================================================== */
 /* Mouse and trackpad only: settle on a slide when the scroll ends close to one.
@@ -390,7 +434,8 @@ html[lang="fa"] .dy-rail-dot span {
 
 .dy-slide {
   position: relative;
-  min-height: max(100svh, 640px);
+  min-height: 100vh; /* iOS before 15.4 has no svh */
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1330,6 +1375,11 @@ html[lang="fa"] .dy-project-fa-name {
     gap: 0.85rem;
   }
 
+  /* Side by side, so they stay below the Telegram button on the last slide */
+  .dy-step {
+    flex-direction: row;
+  }
+
   .dy-telegram-btn {
     white-space: nowrap;
   }
@@ -1366,5 +1416,12 @@ html[lang="fa"] .dy-project-fa-name {
   .dy-slide-didnegar .dy-visual-frame-inner {
     aspect-ratio: 5000 / 1600;
     max-height: none;
+  }
+}
+
+/* First-generation iPhone SE and similar 320px screens */
+@media (max-width: 350px) {
+  .dy-chrome-counter {
+    display: none;
   }
 }
