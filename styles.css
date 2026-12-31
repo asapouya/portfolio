@@ -344,8 +344,11 @@ html[lang="fa"] .dy-menu-title {
 }
 
 .dy-rail-dot span {
+  inline-size: 2.2ch;
   font-family: var(--font-sans);
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 html[dir="rtl"] .dy-rail-dot {
