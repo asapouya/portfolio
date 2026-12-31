@@ -20,7 +20,6 @@
   --ts-glow: radial-gradient(120% 55% at 50% -10%, rgba(214, 178, 108, 0.35), transparent 65%);
   --ts-shadow: 0 18px 40px -20px rgba(74, 52, 20, 0.25);
   --font-fa: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-latin: "Cormorant Garamond", Georgia, serif;
 }
 
 html.dark {
@@ -267,6 +266,12 @@ button {
   margin-bottom: 1.25rem;
 }
 
+html[lang="en"] .ts-project-tag {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .ts-tag-dot {
   width: 8px;
   height: 8px;
@@ -489,7 +494,7 @@ button {
 }
 
 html[lang="en"] .ts-kicker {
-  font-family: var(--font-latin);
+  font-family: inherit;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 600;

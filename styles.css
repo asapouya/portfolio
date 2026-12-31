@@ -2,7 +2,7 @@
    POUYA FEIZOLLAHI — Software Engineer Portfolio
    Inspired by daddyyankee.com:
    - Full-viewport chapters in one normal page scroll (gentle snap on desktop only)
-   - Monumental ultra-condensed poster typography + italic serif metadata
+   - Monumental ultra-condensed poster typography + sans-serif metadata
    - Framed editorial centerpiece + vertical hairline timeline dividers
    - Minimal fixed top chrome adapting to each project's native palette
    ========================================================================== */
@@ -24,7 +24,6 @@
   --accent-crimson: var(--dy-red);
 
   --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-fa: "Vazirmatn", sans-serif;
   --ease-lux: cubic-bezier(0.7, 0, 0.3, 1);
@@ -261,8 +260,7 @@ html[lang="fa"] .dy-lang-btn {
 }
 
 .dy-menu-num {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: 1.1rem;
   color: var(--dy-yellow);
 }
@@ -291,8 +289,7 @@ html[lang="fa"] .dy-menu-title {
 }
 
 .dy-menu-meta {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--dy-cream);
 }
@@ -347,8 +344,7 @@ html[lang="fa"] .dy-menu-title {
 }
 
 .dy-rail-dot span {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
 }
 
@@ -561,8 +557,7 @@ html[lang="fa"] .dy-rail-dot span {
   position: absolute;
   inset-inline-start: 0;
   top: 0.35rem;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: clamp(0.85rem, 1.3vw, 1.05rem);
   line-height: 1;
@@ -678,8 +673,7 @@ html[lang="fa"] .dy-index-meta {
 }
 
 .dy-index-meta {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: clamp(0.82rem, 1.05vw, 1rem);
   line-height: 1.25;
@@ -959,8 +953,7 @@ html[lang="fa"] .dy-scroll-cue {
 
 .dy-contact-kicker {
   margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: 1.2rem;
   font-weight: 600;
 }
@@ -1052,16 +1045,15 @@ html[lang="fa"] .dy-contact-title {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.05rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--slide-accent-strong);
 }
 
 html[lang="fa"] .dy-chapter-kicker {
   font-family: var(--font-fa);
-  font-style: normal;
-  font-weight: 600;
+  font-size: 1.05rem;
 }
 
 .dy-giant-number {
