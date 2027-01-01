@@ -74,7 +74,8 @@ const PROJECTS = [
     liveUrl: "https://majara.io",
     image: "assets/majara/landing.png",
     containImage: true,
-    badgeCount: 4
+    badgeCount: 4,
+    branchCount: 5
   },
   {
     id: "tlearning",
@@ -135,6 +136,20 @@ function renderIndexAndSlides() {
             <div class="dy-client-mark">
               <img src="${p.clientLogo}" data-i18n-attr="alt:project.${p.id}.clientAlt" alt="${projectText(p.id, "clientAlt")}" />
               <span data-i18n="project.${p.id}.client">${projectText(p.id, "client")}</span>
+            </div>` : ""}
+            ${p.branchCount ? `
+            <div class="dy-branch-mark">
+              <div class="dy-branch-head">
+                <span class="dy-branch-count" data-digits>${String(p.branchCount).padStart(2, "0")}</span>
+                <span class="dy-branch-label" data-i18n="project.${p.id}.branchesLabel">${projectText(p.id, "branchesLabel")}</span>
+              </div>
+              <ul class="dy-branch-list" data-i18n-attr="aria-label:project.${p.id}.branchesAria" aria-label="${projectText(p.id, "branchesAria")}">
+                ${Array.from({ length: p.branchCount }, (_, i) => `
+                  <li>
+                    <span class="dy-branch-index" data-digits>${String(i + 1).padStart(2, "0")}</span>
+                    <span data-i18n="project.${p.id}.branch${i}">${projectText(p.id, `branch${i}`)}</span>
+                  </li>`).join("")}
+              </ul>
             </div>` : ""}
 
             <div class="dy-project-badges">
