@@ -139,16 +139,13 @@ function renderIndexAndSlides() {
             </div>` : ""}
             ${p.branchCount ? `
             <div class="dy-branch-mark">
-              <div class="dy-branch-head">
-                <span class="dy-branch-count" data-digits>${String(p.branchCount).padStart(2, "0")}</span>
+              <div class="dy-branch-chip">
+                <span class="dy-branch-count" data-digits>${p.branchCount}</span>
                 <span class="dy-branch-label" data-i18n="project.${p.id}.branchesLabel">${projectText(p.id, "branchesLabel")}</span>
               </div>
               <ul class="dy-branch-list" data-i18n-attr="aria-label:project.${p.id}.branchesAria" aria-label="${projectText(p.id, "branchesAria")}">
                 ${Array.from({ length: p.branchCount }, (_, i) => `
-                  <li>
-                    <span class="dy-branch-index" data-digits>${String(i + 1).padStart(2, "0")}</span>
-                    <span data-i18n="project.${p.id}.branch${i}">${projectText(p.id, `branch${i}`)}</span>
-                  </li>`).join("")}
+                  <li data-i18n="project.${p.id}.branch${i}">${projectText(p.id, `branch${i}`)}</li>`).join("")}
               </ul>
             </div>` : ""}
 
